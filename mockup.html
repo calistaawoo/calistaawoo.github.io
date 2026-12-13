@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>calista woo</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@1,400;1,500&family=IBM+Plex+Serif:ital,wght@1,500&family=IBM+Plex+Sans:ital,wght@1,500&family=IBM+Plex+Sans+Condensed:ital,wght@1,600&family=Red+Hat+Mono:ital,wght@1,500&family=JetBrains+Mono:ital,wght@1,500&family=Source+Code+Pro:ital,wght@1,500&family=Fira+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    /* your existing palette, unchanged */
+    :root {
+      --color-bg: #E6EEF1;
+      --color-heading: #1B4F87;
+      --color-muted: #4E7183;
+      --color-link: #6BA3D0;
+      --color-border: #CDDBE0;
+      --color-card: #FFFFFF;
+      --color-gold: #F5B921;
+      --color-accent: #3A7EBF;
+
+      /* roles from the new spec, mapped onto your colors */
+      --text: var(--color-heading);
+      --muted: var(--color-muted);
+      --accent: var(--color-accent);
+      --selection: rgba(58, 126, 191, 0.12);
+
+      --font: 'EB Garamond', Garamond, Georgia, 'Times New Roman', Times, serif;
+      --section-gap: 2.75rem;
+      --para-gap: 1.1em;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--color-bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    ::selection {
+      background: var(--selection);
+    }
+
+    .page {
+      max-width: 36rem;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 4rem;
+    }
+
+    .text {
+      max-width: 34rem;
+    }
+
+    /* header: name left, nav right, shared baseline */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: var(--section-gap);
+    }
+
+    .name {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 1.05rem;
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: 0.01em;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .name {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+    }
+
+    .bot {
+      height: 1.9em;
+      width: auto;
+      display: block;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.1rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    nav a[aria-current="page"] {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    h2 {
+      font-size: inherit;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    p + p {
+      margin-top: var(--para-gap);
+    }
+
+    em,
+    .org {
+      font-style: italic;
+    }
+
+    /* links: body color, 1px accent underline, color-only hover */
+    .text a {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.22em;
+      transition: color 0.15s ease;
+    }
+
+    .text a:hover {
+      color: var(--accent);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+
+    .contact {
+      margin-top: var(--section-gap);
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .contact a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .contact a:hover {
+      color: var(--text);
+    }
+
+    /* footnote — the one place with a shadow */
+    .fn {
+      position: relative;
+      display: inline;
+    }
+
+    .fn-ref {
+      font: inherit;
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+      color: var(--accent);
+      background: none;
+      border: 0;
+      cursor: pointer;
+      padding: 0 0.1em;
+    }
+
+    .fn-pop {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 0.5rem);
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: 16rem;
+      padding: 0.6rem 0.8rem;
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      box-shadow: 0 6px 20px rgba(27, 79, 135, 0.10), 0 1px 3px rgba(27, 79, 135, 0.06);
+      font-style: italic;
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      color: var(--text);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.15s ease;
+      z-index: 10;
+    }
+
+    .fn:hover .fn-pop,
+    .fn:focus-within .fn-pop {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* mockup-only font picker — remove before shipping */
+    .picker {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.7rem;
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      box-shadow: 0 6px 20px rgba(27, 79, 135, 0.10);
+      color: var(--muted);
+      font-style: italic;
+      white-space: nowrap;
+      max-width: calc(100vw - 2rem);
+    }
+
+    .picker select {
+      font: inherit;
+      font-style: normal;
+      color: var(--text);
+      background: transparent;
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      padding: 0.15rem 0.3rem;
+      min-width: 0;
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        padding: 3.5rem 1.25rem 3rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.35rem;
+      }
+
+      .fn-pop {
+        left: auto;
+        right: 0;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header>
+      <a class="name" href="index.html"><span>calista woo</span><img class="bot" src="bot-bold.svg" alt=""></a>
+      <nav aria-label="site">
+        <a href="about.html">about</a>
+        <a href="minesweeper.html">minesweeper</a>
+      </nav>
+    </header>
+
+    <main class="text">
+      <p>I'm an undergrad at <span class="org">Stanford</span> studying computer science and trying my best to live
+        the good life. I'm especially interested in edtech, databases, and operating systems. Right now, I'm working
+        with the <span class="org">Stanford Graduate School of Education</span> to build a platform that maps childcare
+        deserts.</p>
+
+      <p>I spend a lot of time thinking about digital minimalism, our relationship with technology, and how tech
+        actually impacts our lives, for better and for worse.</p>
+
+      <p>For fun, I do operations for <span class="org">Stanford Math Tournament</span>, section leading for
+        <span class="org">CS198</span>, and destroying my wrist trying to get better at bouldering. When I'm not doing
+        any of those, I'm probably watching a prestige dramedy, learning how to sew, or stress-baking.</p>
+
+      <p class="contact">cawoo [at] stanford [dot] edu &nbsp;·&nbsp;
+        <a href="https://www.linkedin.com/in/calistawoo/" target="_blank" rel="noopener">linkedin</a>
+      </p>
+    </main>
+  </div>
+
+  <!-- mockup-only font picker — remove before shipping -->
+  <label class="picker">name font
+    <select id="font-picker">
+      <option value="'IBM Plex Mono'|400|1.05rem|italic">IBM Plex Mono, regular</option>
+      <option value="'IBM Plex Mono'|500|1.05rem|italic">IBM Plex Mono, medium</option>
+      <option value="'IBM Plex Serif'|500|1.1rem|italic">IBM Plex Serif</option>
+      <option value="'IBM Plex Sans'|500|1.1rem|italic">IBM Plex Sans</option>
+      <option value="'IBM Plex Sans Condensed'|600|1.15rem|italic">IBM Plex Sans Condensed</option>
+      <option value="'Red Hat Mono'|500|1.05rem|italic">Red Hat Mono</option>
+      <option value="'JetBrains Mono'|500|1.05rem|italic">JetBrains Mono</option>
+      <option value="'Source Code Pro'|500|1.05rem|italic">Source Code Pro</option>
+      <option value="'Fira Mono'|500|1.05rem|normal">Fira Mono (upright)</option>
+    </select>
+    &nbsp;doodle
+    <select id="bot-picker">
+      <option value="bot-bold.svg">bold</option>
+      <option value="bot-detailed.svg">detailed</option>
+    </select>
+  </label>
+  <script>
+    (function () {
+      const picker = document.getElementById('font-picker');
+      const name = document.querySelector('.name');
+      function apply() {
+        const [family, weight, size, style] = picker.value.split('|');
+        name.style.fontFamily = family + ', monospace';
+        name.style.fontWeight = weight;
+        name.style.fontSize = size;
+        name.style.fontStyle = style;
+      }
+      picker.addEventListener('change', apply);
+      apply();
+
+      const botPicker = document.getElementById('bot-picker');
+      const bot = document.querySelector('.bot');
+      botPicker.addEventListener('change', () => { bot.src = botPicker.value; });
+    })();
+  </script>
+</body>
+
+</html>

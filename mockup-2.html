@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>calista woo</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@1,500&display=swap" rel="stylesheet">
+  <style>
+    /* your existing palette, unchanged */
+    :root {
+      --color-bg: #E6EEF1;
+      --color-heading: #1B4F87;
+      --color-muted: #4E7183;
+      --color-border: #CDDBE0;
+      --color-card: #FFFFFF;
+      --color-accent: #3A7EBF;
+      --color-gold: #F5B921;
+
+      --text: var(--color-heading);
+      --muted: var(--color-muted);
+      --accent: var(--color-accent);
+      --selection: rgba(58, 126, 191, 0.12);
+
+      --font: 'EB Garamond', Garamond, Georgia, 'Times New Roman', Times, serif;
+      --para-gap: 1.1em;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--color-bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    ::selection {
+      background: var(--selection);
+    }
+
+    .page {
+      max-width: 38rem;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 4rem;
+    }
+
+    /* original two-column layout: robot + links left, text right */
+    .landing {
+      display: flex;
+      align-items: flex-start;
+      gap: 2.75rem;
+    }
+
+    .side {
+      flex-shrink: 0;
+      width: max-content;
+      min-width: 150px;
+      white-space: nowrap;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .bot-big {
+      width: 150px;
+      height: 150px;
+      display: block;
+    }
+
+    .links {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .links .cta {
+      color: var(--text);
+      font-style: italic;
+    }
+
+    .links a {
+      color: var(--text);
+      font-style: italic;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35em;
+      transition: color 0.15s ease;
+    }
+
+    .links a:hover {
+      color: var(--accent);
+    }
+
+    .bot-small {
+      height: 1.5em;
+      width: auto;
+      display: block;
+    }
+
+    .text {
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: 34rem;
+    }
+
+    h1 {
+      font-family: 'DM Mono', monospace;
+      font-size: 1.25rem;
+      font-weight: 500;
+      font-style: italic;
+      letter-spacing: 0.01em;
+      color: var(--text);
+      margin-bottom: 0.9rem;
+      line-height: 1.3;
+    }
+
+    .heading-star {
+      display: inline-block;
+      color: var(--color-gold);
+      font-style: normal;
+      font-size: 0.5em;
+      margin-left: 0.3em;
+      transform: translateY(-0.6em);
+    }
+
+    p + p {
+      margin-top: var(--para-gap);
+    }
+
+    .org {
+      font-style: italic;
+    }
+
+    /* links: body color, 1px accent underline, color-only hover */
+    .text a {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.22em;
+      transition: color 0.15s ease;
+    }
+
+    .text a:hover {
+      color: var(--accent);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        padding: 3.5rem 1.25rem 5rem;
+      }
+
+      .landing {
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      .text {
+        text-align: center;
+      }
+
+      .bot-big {
+        width: 120px;
+        height: 120px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <div class="landing">
+      <div class="side">
+        <img class="bot-big" src="bot-detailed.svg" alt="a doodle of a little TV robot waving">
+        <div class="links">
+          <span>cawoo [at] stanford [dot] edu</span>
+          <a href="https://www.linkedin.com/in/calistawoo/" target="_blank" rel="noopener">linkedin<img
+              class="bot-small" src="bot-bold.svg" alt=""></a>
+        </div>
+      </div>
+
+      <div class="text">
+        <h1>hey, i'm calista!<span class="heading-star" aria-hidden="true">✦</span></h1>
+        <p>I'm an undergrad at Stanford studying computer science and trying my best to live
+          the good life. I'm especially interested in edtech, databases, and operating systems. Right now, I'm working
+          with the Stanford Graduate School of Education to build a platform that maps
+          childcare deserts. I spend a lot of time thinking about digital minimalism, our relationship with technology,
+          and how tech actually impacts our lives, for better and for worse.</p>
+        <p>For fun, I do operations for <a class="org" href="https://stanfordmathtournament.org/" target="_blank" rel="noopener">Stanford Math Tournament</a>, section leading for
+          <a class="org" href="https://cs198.stanford.edu/web" target="_blank" rel="noopener">CS198</a>, and destroying my wrist trying to get better at bouldering. When I'm not doing
+          any of those, I'm probably watching a prestige dramedy, learning how to sew, or stress-baking.</p>
+      </div>
+    </div>
+  </main>
+
+</body>
+
+</html>
