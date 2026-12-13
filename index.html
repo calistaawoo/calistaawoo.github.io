@@ -107,20 +107,38 @@
             color: var(--muted);
             line-height: 1.45;
             opacity: 0;
-            transition: opacity 0.2s ease;
+            transition: opacity 0.4s ease;
             pointer-events: none;
         }
 
-        .tv:hover .bot-big,
-        .tv:focus-visible .bot-big,
+        /* taps (and Enter/Space) toggle the note via JS */
         .tv.show-note .bot-big {
             opacity: 0;
         }
 
-        .tv:hover .tv-note,
-        .tv:focus-visible .tv-note,
         .tv.show-note .tv-note {
             opacity: 1;
+        }
+
+        /* hover only on real mouse/trackpad devices — on phones a tap
+           leaves a "stuck" hover state that would keep the note showing */
+        @media (hover: hover) and (pointer: fine) {
+            .tv:hover .bot-big {
+                opacity: 0;
+            }
+
+            .tv:hover .tv-note {
+                opacity: 1;
+            }
+        }
+
+        .tv:focus {
+            outline: none;
+        }
+
+        .tv:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
         }
 
         /* film grain, 3% */
